@@ -28,3 +28,10 @@ _Nothing recorded yet._
 | MPU-T5 | 2026-11-19 | fix | closed | Match the web: steer zone widened to 2.2 to 6 radii (edited, awaiting a build: the heavy-process lease is stuck), and port the shell's steer anchoring (measure and remove the standing gaze offset from the puck) and the follow-the-dot calibration pass | 11e7bf1 |
 | MPU-T6 | 2026-11-20 | fix | closed | CoreTests.cs: SteerAccel zero-at-far-range assertion needs a float tolerance, not exact 0 (found by /tests) | MindPuck.Tests.PhysicsTests.SteerAccel_IsZeroAtTheCentreFullAtTheEdgeAndFadesFarAway |
 | MPU-T7 | 2026-11-22 | docs | closed | 2026-11-22 morning | — |
+| MPU-T8 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: open-ended bughunt on a frozen port; real bugs get their own tickets |
+| MPU-T9 | 2026-11-25 | feature | wont-do | Add run.ps1 and a generated run.bat to MindPuck.Unity over deploy-lib.ps1 Publish-Unity: Redeploy makes Development and Release Windows players in R:\MindAttic\Apps\MindPuck.Unity\{Debug,Release}. Outcome: both players exist and launch | duplicate of MAT-T291 (double-run filing by the planner, 2026-11-25) |
+| MPU-T10 | 2026-11-25 | feature | open | Add run.ps1 and a generated run.bat to MindPuck.Unity over deploy-lib.ps1 Publish-Unity: Redeploy makes Development and Release Windows players in R:\MindAttic\Apps\MindPuck.Unity\{Debug,Release}. Outcome: both players exist and launch | — |
+| MPU-T11 | 2026-11-27 | feature | open | The Unity port stays a faithful copy of the web rules, is playable from the run menu, and takes no new features | — |
+| MPU-T12 | 2026-11-27 | feature | open | Development and Release players on R:\MindAttic\Apps through the shared run menu | — |
+| MPU-T13 | 2026-11-27 | feature | open | The README says the port is frozen and where rule changes are made | — |
+| MPU-T14 | 2026-11-27 | docs | open | README and AGENTS.md: MindPuck.Unity is frozen at the web core of MindPuck.Web commit 67e8725 (steer anchoring); rule changes land in MindPuck.Web first and are ported only on the owner's request; no new features here | — |
