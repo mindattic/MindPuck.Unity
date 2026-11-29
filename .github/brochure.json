@@ -1,0 +1,58 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "MindPuck for Unity",
+  "kind": "game",
+  "tagline": "The eye-controlled puck puzzle, in Unity 6.",
+  "summary": "A puck sits on an air-hockey table and your eyes move it. This is MindPuck ported file for file to Unity 6, with gaze from your webcam through MindAttic.Webcam, and the mouse standing in when no camera is connected.",
+  "pitchTitle": "Same game, same physics, a different engine",
+  "pitch": [
+    "Bring the puck to rest on the goal pad using nothing but where you look. **F1** steps through three schemes: Magnetic pulls the puck to your gaze, Steer moves it toward the edge you look at, and Repulsor pushes it away like a black hole in reverse.",
+    "The rules are a faithful C# port of the original web game's core, one file for one file, so pars, physics numbers and generated levels match. Every level is played and won by a solver with an unsteady, tracker-like gaze in all three schemes before you see it.",
+    "No camera code runs inside Unity. A browser page owns the webcam, a small bridge relays the gaze over WebSocket, and the game receives it through the `com.mindattic.eyetracker` Unity package."
+  ],
+  "audience": [
+    { "title": "Unity developers exploring gaze input", "text": "A complete, small example of driving gameplay from a webcam eye tracker over a WebSocket bridge." },
+    { "title": "Players", "text": "A puzzle you steer with your eyes, or with the mouse when no tracker is connected." },
+    { "title": "Engine-port watchers", "text": "A clean demonstration of keeping an engine-free rules core identical across TypeScript and C#." }
+  ],
+  "features": [
+    { "title": "Three control schemes", "text": "Magnetic, Steer and Repulsor, colour-coded pink, green and blue, with a label that always names the live one." },
+    { "title": "Solver-proven levels", "text": "Seeded levels get harder as you go, and each is won by the bot in every scheme before you play it. The bot's time is par." },
+    { "title": "Steer-mode drift correction", "text": "In Steer mode the game measures the standing offset between your gaze and the puck and takes it out, leaving only the small eye movement toward an edge." },
+    { "title": "A fair start", "text": "The puck is held still for a moment at the start of every attempt so you can find it before your gaze moves it; the clock waits too." },
+    { "title": "Thorough calibration", "text": "Nine dots, a moving dot to follow, then three head-movement steps. **C** runs it at any time." },
+    { "title": "Bot demo", "text": "Press **B** to watch the solver play the level live." },
+    { "title": "Built from code", "text": "Camera, table, meshes, loop and HUD are all created at runtime; an editor script generates the scene and build settings." },
+    { "title": "Tested core", "text": "The engine-free `MindPuck.Core` assembly is covered by NUnit EditMode tests." }
+  ],
+  "steps": [
+    { "title": "Start the bridge", "text": "Build MindAttic.Webcam beside this project and run its bridge." },
+    { "title": "Open the tracker", "text": "Open the tracker page in a browser and allow the camera." },
+    { "title": "Press Play", "text": "Open the MindPuck scene in Unity 6 and press Play; the mouse works with no tracker at all." },
+    { "title": "Calibrate and play", "text": "Press **C**, follow the dots, then move the puck with your eyes." }
+  ],
+  "quickstart": {
+    "title": "Run it",
+    "text": "Unity 6000.4.3f1, with MindAttic.Webcam cloned next to this repo (the gaze package is referenced by sibling path).",
+    "lang": "powershell",
+    "code": "cd MindAttic.Webcam\nnpm run build\nnpm run bridge\n# open http://localhost:8787/tracker/ and allow the camera\n# then open Assets/MindPuck/Scenes/MindPuck.unity in Unity and press Play"
+  },
+  "stack": ["Unity 6000.4", "C#", "NUnit", "WebSocket gaze bridge"],
+  "ecosystem": {
+    "text": [
+      "MindPuck.Web is the canonical game; this Unity port and the Unreal port copy its rules exactly. All three take their gaze from MindAttic.Webcam, which also ships the Unity package this project uses."
+    ],
+    "related": [
+      { "name": "MindPuck.Web", "text": "The original web game" },
+      { "name": "MindAttic.Webcam", "text": "Gaze tracking library, bridge and Unity package" },
+      { "name": "MindPuck.Unreal", "text": "The Unreal Engine 5 port" }
+    ]
+  },
+  "status": {
+    "stage": "Frozen port",
+    "headline": "At parity with the web game",
+    "text": "The port matches the web version and its tests are green. It is frozen: no new features, just a playable Release build, while the family waits on its real-eye check.",
+    "milestone": "MindPuck real-eye verification, shared with MindPuck.Web, MindPuck.Unreal and MindAttic.Webcam."
+  },
+  "callToAction": "Play MindPuck in Unity"
+}
