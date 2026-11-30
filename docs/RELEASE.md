@@ -42,13 +42,10 @@ Each epic is the 900 band of its own repo's queue.
 MPU-T10 and MIN-T8 also stay part of the Agency deploy containers MAT-T291 and MAT-T292.
 
 ## 5. Out of scope (not before this milestone)
-- Gadfly-driven Webcam extensions: worker landmarker, targetFps, frame timing (ET-T18, ET-T21..T23),
-  blendshapes and iris confidence (ET-T19, ET-T24, ET-T25), gazePoint, 5-dot calibration and face light
-  (ET-T20, ET-T26..T28). Gadfly has working local versions; refile against Webcam after MS-1 if Gadfly wants
-  them moved into the library.
-- New control schemes or game modes in MindPuck; any feature in the Unity or Unreal ports.
-- A WebGL Unity build; app-store publishing.
-- Open-ended bughunts (ET-T32, MP-T10, MPU-T8, MIN-T6).
+- Gadfly-driven Webcam extensions (worker landmarker, targetFps, frame timing, blendshapes, iris confidence, gazePoint,
+  5-dot calibration, face light): MindAttic.Webcam's next milestone, MS-129 "Gadfly on the library" (ET-T42).
+- Permanently out (new schemes or modes, features in the Unity or Unreal ports, a WebGL Unity build, app stores,
+  bughunts): each repo's `docs/SPEC.md` §2.2.
 
 ## 6. Current verified state
 - Webcam: library, bridge, tracker page, gaze lab, Unity and Unreal clients (ET-T2..T7); webcam core and
@@ -63,3 +60,4 @@ MPU-T10 and MIN-T8 also stay part of the Agency deploy containers MAT-T291 and M
   the shared charter and wont-do list: **Approve**, 9 of 9 voters, plurality quorum reached, consensus 1.0; no
   dissent.
 - Triage (MAA-T24), this repo: 2 open → done 0, duplicate 0, wont-do 1 (bughunt), kept 1; 1 new task (MPU-T14).
+- 2026-11-30 — MAT-T360 consolidation (MindPuck.Unity): 5 open → done 0, superseded 0, wont-do 0, kept 5; spec: built 4, active 2, next milestones 0 stories (frozen port). The complete product is in `docs/SPEC.md`.

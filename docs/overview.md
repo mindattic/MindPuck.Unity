@@ -172,3 +172,7 @@ Runner window.
 
 - The gaze client uses `System.Net.WebSockets.ClientWebSocket`, which does not work in WebGL builds.
 - The calibration is for the window as it was when you calibrated. Calibrate again after resizing it.
+
+## Scope
+
+The complete product, every epic, feature and story built or still to build, is written down in [SPEC.md](SPEC.md); the current finish line is [RELEASE.md](RELEASE.md).

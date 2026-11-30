@@ -35,3 +35,8 @@ _Nothing recorded yet._
 | MPU-T12 | 2026-11-27 | feature | open | Development and Release players on R:\MindAttic\Apps through the shared run menu | — |
 | MPU-T13 | 2026-11-27 | feature | open | The README says the port is frozen and where rule changes are made | — |
 | MPU-T14 | 2026-11-27 | docs | open | README and AGENTS.md: MindPuck.Unity is frozen at the web core of MindPuck.Web commit 67e8725 (steer anchoring); rule changes land in MindPuck.Web first and are ported only on the owner's request; no new features here | — |
+| MPU-T15 | 2026-11-27 | feature | wont-do | MS-1 check #4 (exists) fails: MindPuck.Unity and MindPuck.Unreal Release builds on R:\MindAttic\Apps via the run menu | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| MPU-T16 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | fd7f433 |
+| MPU-T17 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| MPU-T18 | 2026-11-30 | feature | closed | MindPuck rules ported 1:1 to C# on the Unity gaze client, all three schemes, matching the web | built: MPU-T2..T5 |
+| MPU-T19 | 2026-11-30 | feature | closed | Core rules, table and gaze client, magnetic, steer and repulsor with steer anchoring | built: d6caf79, c0466cb, e99f9e2, 11e7bf1 |
