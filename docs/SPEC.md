@@ -10,6 +10,7 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games), frozen: superseded by MindPuck.Web, kept only as built.
 MindPuck.Unity is a **frozen port**: MindPuck's rules ported 1:1 to C# on MindAttic.Webcam's Unity gaze client, at
 parity with the web core of MindPuck.Web commit `67e8725` (steer anchoring). MindPuck.Web is the canonical game and
 supersedes this port for any new rule or feature. The finished product is the port playable from the shared run menu
@@ -41,11 +42,11 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **S1.1.4 Steer anchoring at web parity** — MPU-T5 — built. Evidence: `11e7bf1`.
 
 ### E2. Unity port frozen — MPU-T11 — MS-1
-#### F2.1 Run-menu deploy — MPU-T12 — MS-1
+#### F2.1 Installed from the run menu — MPU-T12 — MS-1
 - **S2.1.1 MindPuck.Unity on the run menu** — MPU-T10 — MS-1 (task)
   As the owner, I want `run.ps1` and a generated `run.bat` over `deploy-lib.ps1 Publish-Unity`, so that Redeploy
   makes Development and Release players in `R:\MindAttic\Apps\MindPuck.Unity\{Debug,Release}` that launch.
-#### F2.2 Freeze notice — MPU-T13 — MS-1
+#### F2.2 Marked frozen for MindPuck.Web — MPU-T13 — MS-1
 - **S2.2.1 Unity freeze notice** — MPU-T14 — MS-1 (task)
   As a future agent, I want the README (docs/overview.md) and AGENTS.md to say the port is frozen at `67e8725`, so
   that no feature work starts here.
@@ -55,6 +56,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - One heavy Unity build at a time on the machine.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): shipping: the shared run menu (MindAttic.Agency deploy-lib).
 - Uses: MindAttic.Webcam's Unity client (`unity/com.mindattic.eyetracker`) over the bridge, the shared
   `deploy-lib.ps1`.
 - Superseded by: MindPuck.Web, the canonical version.
@@ -67,3 +69,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written: frozen port, superseded by MindPuck.Web | MAT-T382 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 0 requires added (0 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |

@@ -32,7 +32,7 @@ _Nothing recorded yet._
 | MPU-T9 | 2026-11-25 | feature | wont-do | Add run.ps1 and a generated run.bat to MindPuck.Unity over deploy-lib.ps1 Publish-Unity: Redeploy makes Development and Release Windows players in R:\MindAttic\Apps\MindPuck.Unity\{Debug,Release}. Outcome: both players exist and launch | duplicate of MAT-T291 (double-run filing by the planner, 2026-11-25) |
 | MPU-T10 | 2026-11-25 | feature | open | Add run.ps1 and a generated run.bat to MindPuck.Unity over deploy-lib.ps1 Publish-Unity: Redeploy makes Development and Release Windows players in R:\MindAttic\Apps\MindPuck.Unity\{Debug,Release}. Outcome: both players exist and launch | — |
 | MPU-T11 | 2026-11-27 | feature | open | The Unity port stays a faithful copy of the web rules, is playable from the run menu, and takes no new features | — |
-| MPU-T12 | 2026-11-27 | feature | open | Development and Release players on R:\MindAttic\Apps through the shared run menu | — |
+| MPU-T12 | 2026-11-27 | feature | open | Development and Release players install through the shared run menu | — |
 | MPU-T13 | 2026-11-27 | feature | open | The README says the port is frozen and where rule changes are made | — |
 | MPU-T14 | 2026-11-27 | docs | open | README and AGENTS.md: MindPuck.Unity is frozen at the web core of MindPuck.Web commit 67e8725 (steer anchoring); rule changes land in MindPuck.Web first and are ported only on the owner's request; no new features here | — |
 | MPU-T15 | 2026-11-27 | feature | wont-do | MS-1 check #4 (exists) fails: MindPuck.Unity and MindPuck.Unreal Release builds on R:\MindAttic\Apps via the run menu | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
