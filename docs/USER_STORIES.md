@@ -40,3 +40,4 @@ _Nothing recorded yet._
 | MPU-T17 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
 | MPU-T18 | 2026-11-30 | feature | closed | MindPuck rules ported 1:1 to C# on the Unity gaze client, all three schemes, matching the web | built: MPU-T2..T5 |
 | MPU-T19 | 2026-11-30 | feature | closed | Core rules, table and gaze client, magnetic, steer and repulsor with steer anchoring | built: d6caf79, c0466cb, e99f9e2, 11e7bf1 |
+| MPU-T20 | 2026-12-01 | feature | open | Membrane of MPU-T11: the run-menu install (MPU-T12) and the freeze notice (MPU-T13) meet in one claim, the installed Release player is the port frozen at web 67e8725; prove it with one launch | — |

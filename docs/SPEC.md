@@ -50,6 +50,9 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 - **S2.2.1 Unity freeze notice** — MPU-T14 — MS-1 (task)
   As a future agent, I want the README (docs/overview.md) and AGENTS.md to say the port is frozen at `67e8725`, so
   that no feature work starts here.
+- **S2.0.1 Installed port is the frozen port** (membrane) — MPU-T20 — MS-1
+  Acceptance: Given Redeploy, when the Release player on R: is launched, then it reaches level 1 in all three schemes, and
+  `docs/overview.md` and `AGENTS.md` say frozen at `67e8725` and how to install from the run menu. Joins F2.1 and F2.2.
 
 ## 5. Non-functional requirements
 - Same constants and order of random draws as the web core; pars match the web.
@@ -70,3 +73,4 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 |---|---|---|
 | 2026-11-30 | Specification written: frozen port, superseded by MindPuck.Web | MAT-T382 |
 | 2026-11-30 | MAT-T462 single-source pass: 2 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 0 requires added (0 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |
+| 2026-12-01 | Build-up plan phase: ledger 14/14 read and seated (R12); E2's membrane S2.0.1 (MPU-T20) filed and approved; no debt | MPU-T11 |
