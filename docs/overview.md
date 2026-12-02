@@ -18,6 +18,11 @@ This is the Unity version of [MindPuck.Web](../../MindPuck.Web) (the web game). 
 relays the gaze over WebSocket, and this game receives it through the
 `com.mindattic.eyetracker` Unity package. No camera code runs inside Unity.
 
+**Frozen.** This port is frozen at the MindPuck.Web core as of commit `67e8725` (steer anchoring:
+the standing gaze offset is measured during the start hold and removed). Rule changes land in
+MindPuck.Web first and are ported here only on the owner's request. No new features land in this
+repo.
+
 ## Run
 
 Unity 6000.4.3f1. The project expects `MindAttic.Webcam` to be cloned next to it, because
