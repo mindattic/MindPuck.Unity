@@ -41,6 +41,6 @@ _Nothing recorded yet._
 | MPU-T18 | 2026-11-30 | feature | closed | MindPuck rules ported 1:1 to C# on the Unity gaze client, all three schemes, matching the web | built: MPU-T2..T5 |
 | MPU-T19 | 2026-11-30 | feature | closed | Core rules, table and gaze client, magnetic, steer and repulsor with steer anchoring | built: d6caf79, c0466cb, e99f9e2, 11e7bf1 |
 | MPU-T20 | 2026-12-01 | feature | open | Membrane of MPU-T11: the run-menu install (MPU-T12) and the freeze notice (MPU-T13) meet in one claim, the installed Release player is the port frozen at web 67e8725; prove it with one launch | — |
-| MPU-T21 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| MPU-T21 | 2026-12-03 | chore | closed | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | f5382c0 |
 | MPU-T22 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| MPU-T23 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| MPU-T23 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
