@@ -16,8 +16,8 @@ The Unity 6 port of MindPuck, its rules ported file for file from MindPuck.Web; 
   MindPuck.Unity and MindPuck.Unreal.
 - **Canonical version:** MindPuck.Web. Its `src/core` is the original rules; Unity and Unreal are frozen ports.
 - **Published means:** MindPuck.Web served from the Webcam bridge (`npm start`, `/play/`); the Unity and Unreal
-  ports as Release builds in `R:\MindAttic\Apps\<repo>` through the shared run menu; `@mindattic/webcam` with its
-  licence and third-party notices.
+  ports as Release builds in `<Release folder>\<repo>` through the shared run menu (`/release`);
+  `@mindattic/webcam` with its licence and third-party notices.
 - **The natural stopping point:** the original ask was "the important part is that a user can use their webcam
   or phone cam to repulse a puck". Every automated check is already green; what is missing is a real person
   doing it. When a real person moves the puck to the goal with their own camera in all three schemes, the
@@ -28,7 +28,7 @@ The Unity 6 port of MindPuck, its rules ported file for file from MindPuck.Web; 
    acceptable (MS-1 check 1).
 2. build — all four repos' test suites green (MS-1 check 2, passed 2026-11-20).
 3. exists — MindAttic.Webcam has LICENSE and THIRD-PARTY-NOTICES (MS-1 check 3).
-4. exists — MindPuck.Unity and MindPuck.Unreal Release builds on `R:\MindAttic\Apps` (MS-1 check 4).
+4. exists — MindPuck.Unity and MindPuck.Unreal Release builds in the Release folder (MS-1 check 4).
 
 ## 4. Epics, in priority order
 Each epic is the 900 band of its own repo's queue.

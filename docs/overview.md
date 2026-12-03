@@ -41,10 +41,10 @@ You can skip steps 1, 2 and 4. With no tracker connected, the mouse pointer stan
 so the game is playable without a camera or a bridge.
 
 To play a built copy instead of the editor, double-click `run.bat` (or run `.\run.ps1`) at the repo root,
-the MindAttic standard run menu: **1** Redeploy batch-builds a Development player into
-`R:\MindAttic\Apps\MindPuck.Unity\Debug` and a Release player into `R:\MindAttic\Apps\MindPuck.Unity\Release`
-(close the project in the Unity Editor first), **2** runs the Debug copy, **3** runs the Release copy, and
-**13** redeploys then runs Release. `.\run.ps1 -Redeploy -DryRun` prints what it would build.
+the MindAttic standard run menu: **1** Redeploy (what `/release` does) batch-builds a Release player flat into
+`<Release folder>\MindPuck.Unity` (close the project in the Unity Editor first), **2** Run Debug opens the project
+in the Unity Editor, **3** runs the deployed Release copy, and **13** redeploys then runs Release.
+`.\run.ps1 -Redeploy -DryRun` prints what it would build.
 
 ## Controls
 

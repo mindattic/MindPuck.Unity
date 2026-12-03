@@ -19,7 +19,7 @@ with a README that says it is frozen.
 ## 2. Scope boundary
 ### 2.1 In the product
 - The ported core, table, gaze client and the three schemes, at parity with the web.
-- Development and Release Windows players on `R:\MindAttic\Apps\MindPuck.Unity` through the run menu.
+- A Release Windows player in `<Release folder>\MindPuck.Unity` through the run menu (`/release`).
 ### 2.2 Never in the product
 - Any new feature, scheme or mode: rule changes land in MindPuck.Web first and are ported only on the owner's
   request (MP-LAW-3).
@@ -45,7 +45,7 @@ Status is **built** (closed ticket, with evidence) or **MS-n**: the milestone in
 #### F2.1 Installed from the run menu — MPU-T12 — MS-1
 - **S2.1.1 MindPuck.Unity on the run menu** — MPU-T10 — MS-1 (task)
   As the owner, I want `run.ps1` and a generated `run.bat` over `deploy-lib.ps1 Publish-Unity`, so that Redeploy
-  makes Development and Release players in `R:\MindAttic\Apps\MindPuck.Unity\{Debug,Release}` that launch.
+  makes a Release player in `<Release folder>\MindPuck.Unity` that launches (Debug isn't deployed).
 #### F2.2 Marked frozen for MindPuck.Web — MPU-T13 — MS-1
 - **S2.2.1 Unity freeze notice** — MPU-T14 — MS-1 (task)
   As a future agent, I want the README (docs/overview.md) and AGENTS.md to say the port is frozen at `67e8725`, so
