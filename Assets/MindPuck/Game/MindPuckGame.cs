@@ -25,6 +25,11 @@ namespace MindPuck.Game
         public const float SteerHoldSeconds = 1.7f;
         private const float GoalSeconds = 1.6f;
         private const string ModeKey = "mindpuck.mode";
+        private const string SoundKey = "mindpuck.sound";
+        /// <summary>The tour plays this many levels, cycling the control schemes, then starts over.</summary>
+        private const int TourLevels = 9;
+        /// <summary>A tour level the bot has not finished by then is skipped, so the tour never stalls.</summary>
+        private const double TourLevelSeconds = 45;
         private const string TrackerPage = "http://localhost:8787/tracker/";
 
         [Tooltip("The EyeTracker bridge.")]
@@ -57,6 +62,10 @@ namespace MindPuck.Game
         private PuckSim sim;
         private SolverBot bot;
         private bool botMode;
+        /// <summary>--tour: the bot plays level after level, every scheme, and loops. Esc quits; any other key takes over.</summary>
+        private bool tourMode;
+        private Sfx sfx;
+        private bool wasOnPad;
         /// <summary>Magnetic (attract) is the default. F1 steps to the next; the choice is remembered in PlayerPrefs.</summary>
         private GazeMode mode = GazeMode.Attract;
 
@@ -124,6 +133,11 @@ namespace MindPuck.Game
             GazeMode saved;
             if (TryParseMode(PlayerPrefs.GetString(ModeKey, "attract"), out saved)) mode = saved;
             ReadArguments();
+            if (tourMode) mode = Modes[startLevel % Modes.Length];
+
+            sfx = new GameObject("Sfx").AddComponent<Sfx>();
+            sfx.transform.SetParent(transform, false);
+            sfx.muted = PlayerPrefs.GetInt(SoundKey, 1) == 0;
 
             BuildCamera();
             BuildLight();
@@ -154,6 +168,7 @@ namespace MindPuck.Game
         //
         // Command-line switches for checking a player build without a person at the keyboard:
         //   -mindpuck-bot                  start with the bot demo on
+        //   --tour                         the self-playing showcase: every scheme, level after level, looping
         //   -mindpuck-mode attract|steer|repel   play that control scheme this run (not remembered)
         //   -mindpuck-calibrate            start a calibration as soon as a tracker sends gaze
         //   -mindpuck-level <n>            start on level n (counted from one)
@@ -188,6 +203,10 @@ namespace MindPuck.Game
                 switch (args[i])
                 {
                     case "-mindpuck-bot":
+                        botMode = true;
+                        break;
+                    case "--tour":
+                        tourMode = true;
                         botMode = true;
                         break;
                     case "-mindpuck-mode":
@@ -371,13 +390,39 @@ namespace MindPuck.Game
             {
                 loadError = task.Exception != null ? task.Exception.GetBaseException().Message : "cancelled";
                 Debug.LogError("MindPuck: level " + (loadingIndex + 1) + " could not be generated: " + task.Exception);
+                sfx.Play(Sound.Warning, 0.7f);
+                if (tourMode) NextLevel(loadingIndex);
                 return;
             }
             level = task.Result;
             levelIndex = loadingIndex;
             sim = new PuckSim(level);
             table.ShowLevel(level);
+            sfx.Play(Sound.LevelStart, 0.6f);
             StartAttempt();
+        }
+
+        /// <summary>The level after this one. The tour loops back to its first level and gives each level the next scheme.</summary>
+        private void NextLevel(int after)
+        {
+            if (pending != null) return;
+            int index = after + 1;
+            if (tourMode)
+            {
+                if (index >= startLevel + TourLevels) index = startLevel;
+                mode = Modes[index % Modes.Length];
+            }
+            LoadLevel(index);
+        }
+
+        /// <summary>A real key or click during the tour hands the game to the player.</summary>
+        private void EndTour()
+        {
+            tourMode = false;
+            botMode = false;
+            Debug.Log("MindPuck: tour ended, player in control");
+            sfx.Play(Sound.Confirm, 0.7f);
+            if (state != State.Loading) StartAttempt();
         }
 
         /// <summary>Put the puck back on its start and hold it there for a moment.</summary>
@@ -396,6 +441,7 @@ namespace MindPuck.Game
             }
             holdLeft = mode == GazeMode.Steer ? SteerHoldSeconds : HoldSeconds;
             hinted = false;
+            wasOnPad = false;
             state = State.Playing;
             table.SetPuck(sim.Pos);
             table.SetGoalProgress(0f);
@@ -462,7 +508,7 @@ namespace MindPuck.Game
             if (state == State.Won)
             {
                 goalLeft -= Time.deltaTime;
-                if (goalLeft <= 0f && pending == null) LoadLevel(levelIndex + 1);
+                if (goalLeft <= 0f && pending == null) NextLevel(levelIndex);
             }
             else if (state == State.Playing && !paused)
             {
@@ -470,11 +516,13 @@ namespace MindPuck.Game
                 {
                     // The hold: no steps and no clock, but the reticle is still drawn below.
                     holdLeft -= Time.deltaTime;
+                    if (holdLeft <= 0f) sfx.Play(Sound.Go, 0.5f);
                 }
                 else if (bot != null)
                 {
                     // The bot decides once per fixed step, so step here rather than through Advance.
                     double dt = sim.Params.Dt;
+                    sim.Impact = 0;
                     botAccumulator += Math.Min(Time.deltaTime, 0.1);
                     while (botAccumulator >= dt && !sim.Won)
                     {
@@ -487,10 +535,17 @@ namespace MindPuck.Game
                     sim.Advance(Time.deltaTime, gaze);
                 }
 
+                if (sim.Impact > 0.8) sfx.Play(Sound.Hit, (float)(sim.Impact / 8), UnityEngine.Random.Range(0.9f, 1.1f));
+                bool onPad = Geometry.Hypot(sim.Pos.X - level.Goal.X, sim.Pos.Y - level.Goal.Y) < level.Goal.R;
+                if (onPad && !wasOnPad && !sim.Won) sfx.Play(Sound.PadEnter, 0.35f);
+                wasOnPad = onPad;
+                if (tourMode && !sim.Won && sim.Time > TourLevelSeconds) NextLevel(levelIndex);
+
                 if (sim.Won)
                 {
                     state = State.Won;
                     goalLeft = GoalSeconds;
+                    sfx.Play(Sound.Goal, 0.8f);
                     var invariant = System.Globalization.CultureInfo.InvariantCulture;
                     Debug.Log("MindPuck: win level " + (levelIndex + 1) + " time " + sim.Time.ToString("0.00", invariant) +
                         " par " + level.ParFor(mode).ToString("0.0", invariant) + " mode " + ModeId(mode) + " source " + Source());
@@ -536,6 +591,7 @@ namespace MindPuck.Game
                 ? "calibrated, error about " + Mathf.RoundToInt(result.crossError * 100f) + "% of the screen"
                 : "calibration failed: " + (string.IsNullOrEmpty(result.reason) ? "unknown reason" : result.reason);
             calibrationNoteUntil = Time.unscaledTime + 6f;
+            sfx.Play(result.ok ? Sound.Confirm : Sound.Warning, 0.7f);
             var invariant = System.Globalization.CultureInfo.InvariantCulture;
             Debug.Log("MindPuck: calibration result ok " + result.ok + " targets " + result.targets + " samples " + result.samples +
                 " fitError " + result.fitError.ToString("0.000", invariant) + " crossError " + result.crossError.ToString("0.000", invariant) +
@@ -548,26 +604,46 @@ namespace MindPuck.Game
 
         private void HandleKey(KeyCode key)
         {
+            if (tourMode)
+            {
+                if (key == KeyCode.Escape) Application.Quit();
+                else EndTour();
+                return;
+            }
             switch (key)
             {
                 case KeyCode.R:
+                    sfx.Play(Sound.Restart, 0.6f);
                     StartAttempt();
                     break;
                 case KeyCode.N:
-                    if (pending == null) LoadLevel(levelIndex + 1);
+                    if (pending == null)
+                    {
+                        sfx.Play(Sound.Skip, 0.6f);
+                        LoadLevel(levelIndex + 1);
+                    }
                     break;
                 case KeyCode.B:
                     botMode = !botMode;
+                    sfx.Play(Sound.Toggle, 0.5f, botMode ? 1.2f : 0.8f);
                     StartAttempt();
                     break;
                 case KeyCode.F1:
                     ToggleMode();
                     break;
                 case KeyCode.C:
+                    sfx.Play(Sound.Confirm, 0.6f);
                     calibrator.Begin();
                     break;
                 case KeyCode.M:
                     tracker.useMouseFallback = !tracker.useMouseFallback;
+                    sfx.Play(Sound.Toggle, 0.5f, tracker.useMouseFallback ? 1.2f : 0.8f);
+                    break;
+                case KeyCode.V:
+                    sfx.muted = !sfx.muted;
+                    PlayerPrefs.SetInt(SoundKey, sfx.muted ? 0 : 1);
+                    PlayerPrefs.Save();
+                    sfx.Play(Sound.Toggle, 0.5f, 1.2f);
                     break;
             }
         }
@@ -580,12 +656,14 @@ namespace MindPuck.Game
             PlayerPrefs.Save();
             calibrationNote = ModeHelp(mode);
             calibrationNoteUntil = Time.unscaledTime + 4f;
+            sfx.Play(Sound.Mode, 0.6f, 0.8f + 0.2f * Array.IndexOf(Modes, mode));
             Debug.Log("MindPuck: mode " + ModeId(mode));
             StartAttempt();
         }
 
         private string SourceStatus()
         {
+            if (tourMode) return "Tour: the bot plays " + ModeName(mode);
             if (bot != null) return "bot demo (B to take over)";
             if (tracker.HasTracker)
             {
@@ -612,6 +690,11 @@ namespace MindPuck.Game
                 return;
             }
             if (e.type == EventType.KeyUp && e.keyCode == heldKey) heldKey = KeyCode.None;
+            if (tourMode && e.type == EventType.MouseDown)
+            {
+                EndTour();
+                return;
+            }
             if (e.type != EventType.Repaint) return;
             EnsureStyles();
 
@@ -637,8 +720,9 @@ namespace MindPuck.Game
             }
 
             // The key hints sit at the top right, clear of the mode label at the bottom centre.
-            string hints = "F1 mode    R restart    N skip    B bot " + (botMode ? "(on)" : "(off)") +
-                "    C calibrate    M mouse " + (tracker.useMouseFallback ? "(on)" : "(off)");
+            string hints = tourMode ? "Any key to play    Esc quit"
+                : "F1 mode    R restart    N skip    B bot " + (botMode ? "(on)" : "(off)") +
+                "    C calibrate    M mouse " + (tracker.useMouseFallback ? "(on)" : "(off)") + "    V sound " + (sfx.muted ? "(off)" : "(on)");
             Shadowed(new Rect(pad, pad, width, line), hints, RightHint(), new Color(1f, 1f, 1f, 0.75f));
             DrawModeLabel(scale);
 
