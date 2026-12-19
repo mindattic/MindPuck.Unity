@@ -27,7 +27,7 @@ namespace MindPuck.Game
         private const string ModeKey = "mindpuck.mode";
         private const string SoundKey = "mindpuck.sound";
         /// <summary>The tour plays this many levels, cycling the control schemes, then starts over.</summary>
-        private const int TourLevels = 9;
+        private const int TourLevels = 12;
         /// <summary>A tour level the bot has not finished by then is skipped, so the tour never stalls.</summary>
         private const double TourLevelSeconds = 45;
         private const string TrackerPage = "http://localhost:8787/tracker/";
@@ -39,6 +39,12 @@ namespace MindPuck.Game
         public uint seed = 1;
         [Tooltip("The level to start on, counted from zero.")]
         public int startLevel;
+        [Tooltip("The tour plays this many levels in one control scheme before moving to the next.")]
+        public int tourLevelsPerMode = 2;
+        [Tooltip("The tour skips to the next level when the puck has not moved for this many seconds.")]
+        public float tourStallSeconds = 8f;
+        [Tooltip("How far the puck has to move, in table units, for the tour's stall watchdog to count it as moving.")]
+        public float tourStallMove = 0.05f;
 
         private enum State
         {
@@ -61,6 +67,7 @@ namespace MindPuck.Game
         private Level level;
         private PuckSim sim;
         private SolverBot bot;
+        private StallWatchdog watchdog;
         private bool botMode;
         /// <summary>--tour: the bot plays level after level, every scheme, and loops. Esc quits; any other key takes over.</summary>
         private bool tourMode;
@@ -133,7 +140,13 @@ namespace MindPuck.Game
             GazeMode saved;
             if (TryParseMode(PlayerPrefs.GetString(ModeKey, "attract"), out saved)) mode = saved;
             ReadArguments();
-            if (tourMode) mode = Modes[startLevel % Modes.Length];
+            if (tourMode)
+            {
+                mode = Tour.ModeFor(0, tourLevelsPerMode);
+                // The tour is recorded and watched from other windows: it must keep playing without the focus.
+                Application.runInBackground = true;
+                watchdog = new StallWatchdog(tourStallSeconds, tourStallMove);
+            }
 
             sfx = new GameObject("Sfx").AddComponent<Sfx>();
             sfx.transform.SetParent(transform, false);
@@ -410,7 +423,7 @@ namespace MindPuck.Game
             if (tourMode)
             {
                 if (index >= startLevel + TourLevels) index = startLevel;
-                mode = Modes[index % Modes.Length];
+                mode = Tour.ModeFor(index - startLevel, tourLevelsPerMode);
             }
             LoadLevel(index);
         }
@@ -420,6 +433,7 @@ namespace MindPuck.Game
         {
             tourMode = false;
             botMode = false;
+            watchdog = null;
             Debug.Log("MindPuck: tour ended, player in control");
             sfx.Play(Sound.Confirm, 0.7f);
             if (state != State.Loading) StartAttempt();
@@ -440,6 +454,7 @@ namespace MindPuck.Game
                 bot = new SolverBot(level, sim.Params, options);
             }
             holdLeft = mode == GazeMode.Steer ? SteerHoldSeconds : HoldSeconds;
+            if (watchdog != null) watchdog.Reset();
             hinted = false;
             wasOnPad = false;
             state = State.Playing;
@@ -545,12 +560,15 @@ namespace MindPuck.Game
                 {
                     state = State.Won;
                     goalLeft = GoalSeconds;
+                    if (watchdog != null) watchdog.Reset();
                     sfx.Play(Sound.Goal, 0.8f);
                     var invariant = System.Globalization.CultureInfo.InvariantCulture;
                     Debug.Log("MindPuck: win level " + (levelIndex + 1) + " time " + sim.Time.ToString("0.00", invariant) +
                         " par " + level.ParFor(mode).ToString("0.0", invariant) + " mode " + ModeId(mode) + " source " + Source());
                 }
             }
+
+            if (watchdog != null && !paused) WatchForStall();
 
             if (bot != null && state != State.Loading)
             {
@@ -571,6 +589,21 @@ namespace MindPuck.Game
                 Vector3 s = cam.WorldToScreenPoint(TableView.ToWorld(shown.Value));
                 reticleScreen = new Vector2(s.x, Screen.height - s.y);
             }
+        }
+
+        /// <summary>
+        /// The tour never sits still: when the puck has not moved for a while, whether the bot is stuck or
+        /// the level never arrived, it moves on to the next level (and so, in time, the next scheme).
+        /// </summary>
+        private void WatchForStall()
+        {
+            Vec? puck = sim != null && state == State.Playing ? sim.Pos : (Vec?)null;
+            if (!watchdog.Update(puck, Time.unscaledDeltaTime)) return;
+            int stuck = state == State.Loading ? loadingIndex : levelIndex;
+            Debug.Log("MindPuck: tour stalled on level " + (stuck + 1) + " mode " + ModeId(mode) + ", moving on");
+            watchdog.Reset();
+            pending = null;
+            NextLevel(stuck);
         }
 
         /// <summary>

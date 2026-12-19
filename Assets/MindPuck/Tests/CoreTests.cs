@@ -430,4 +430,58 @@ namespace MindPuck.Tests
             }
         }
     }
+
+    public sealed class TourTests
+    {
+        [Test]
+        public void ModeFor_PlaysEachSchemeForTwoLevelsThenMovesOn()
+        {
+            GazeMode[] expected = { GazeMode.Attract, GazeMode.Attract, GazeMode.Steer, GazeMode.Steer, GazeMode.Repel, GazeMode.Repel, GazeMode.Attract };
+            for (int i = 0; i < expected.Length; i++) Assert.AreEqual(expected[i], Tour.ModeFor(i, 2));
+        }
+
+        [Test]
+        public void ModeFor_ClampsNonsense()
+        {
+            Assert.AreEqual(GazeMode.Attract, Tour.ModeFor(-3, 2));
+            Assert.AreEqual(GazeMode.Steer, Tour.ModeFor(1, 0));
+        }
+
+        [Test]
+        public void Watchdog_FiresWhenThePuckSitsStill()
+        {
+            var dog = new StallWatchdog(8, 0.05);
+            var still = new Vec(3, 4);
+            Assert.IsFalse(dog.Update(still, 0.1));
+            for (int i = 0; i < 79; i++) Assert.IsFalse(dog.Update(still, 0.1));
+            Assert.IsTrue(dog.Update(still, 0.2));
+        }
+
+        [Test]
+        public void Watchdog_MovingPuckKeepsItQuiet()
+        {
+            var dog = new StallWatchdog(1, 0.05);
+            for (int i = 0; i < 100; i++) Assert.IsFalse(dog.Update(new Vec(i * 0.1, 0), 0.5));
+        }
+
+        [Test]
+        public void Watchdog_CountsTimeWithNoPuck()
+        {
+            var dog = new StallWatchdog(2, 0.05);
+            Assert.IsFalse(dog.Update(null, 1.5));
+            Assert.IsTrue(dog.Update(null, 0.6));
+            dog.Reset();
+            Assert.AreEqual(0, dog.Idle);
+            Assert.IsFalse(dog.Update(new Vec(1, 1), 5));
+        }
+
+        [Test]
+        public void Watchdog_TinyJitterIsNotProgress()
+        {
+            var dog = new StallWatchdog(1, 0.05);
+            dog.Update(new Vec(1, 1), 0);
+            Assert.IsFalse(dog.Update(new Vec(1.01, 1), 0.6));
+            Assert.IsTrue(dog.Update(new Vec(1, 1.01), 0.6));
+        }
+    }
 }
